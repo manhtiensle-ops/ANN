@@ -1,68 +1,20 @@
-v {xschem version=3.4.8RC file_version=1.3}
+v {xschem version=3.4.7 file_version=1.2}
 G {}
 K {}
 V {}
-S {vin}
-F {}
+S {}
 E {}
 L 4 -870 -420 1030 -420 {dash=3}
 L 4 1030 -420 1030 200 {dash=3}
 L 4 -870 200 1030 200 {dash=3}
 L 4 -870 -420 -870 200 {dash=3}
-L 4 1020 200 1020 820 {dash=3}
-L 4 -130 820 1020 820 {}
-L 4 -130 200 -130 820 {dash=3}
-B 2 -1340 430 -540 830 {flags=graph
-y1=0
-y2=2
-ypos1=0
-ypos2=2
-divy=5
-subdivy=1
-unity=1
-x1=-5e-07
-x2=9.5e-06
-divx=5
-subdivx=1
-xlabmag=1.0
-ylabmag=1.0
-legendmag=1.0
-node="vin
-"
-color=7
-dataset=-1
-unitx=1
-logx=0
-logy=0
-}
-B 2 -1840 -40 -1040 360 {flags=graph
-y1=0
-y2=2
-ypos1=0
-ypos2=2
-divy=5
-subdivy=1
-unity=1
-x1=0
-x2=10e-6
-divx=5
-subdivx=1
-xlabmag=1.0
-ylabmag=1.0
-legendmag=1.0
-node="vx
-vss
-"
-color="8 9"
-dataset=-1
-unitx=1
-logx=0
-logy=0
-}
+L 4 280 200 280 820 {dash=3}
+L 4 -870 820 280 820 {}
+L 4 -870 200 -870 820 {dash=3}
 T {Block 1: 10 MHz Non-Overlapping Clock Generator (non_overlap_clk)} -830 -385 0 0 0.42 0.42 {font=Sans style=bold}
 T {Cross-coupled NAND2 + 6-stage L=0.95 um delay chain -> t_nov = 2.92 ns (Gate: 2-5 ns)} -830 -342 0 0 0.28 0.28 {layer=4}
-T {Block 3: Switched-Capacitor MIM Filter Core (sc_core)} -90 212 0 0 0.38 0.38 {font=Sans style=bold}
-T {C1 = 100 fF (1x 4.85x9.85 um MIM) | C2 = 800 fF (8x unit MIM) | W/2 Dummy Charge Cancellation} -90 250 0 0 0.25 0.25 {layer=4}
+T {Block 3: Switched-Capacitor MIM Filter Core (sc_core)} -830 212 0 0 0.38 0.38 {font=Sans style=bold}
+T {C1 = 100 fF (1x 4.85x9.85 um MIM) | C2 = 800 fF (8x unit MIM) | W/2 Dummy Charge Cancellation} -830 250 0 0 0.25 0.25 {layer=4}
 N -790 20 -750 20 {lab=CLK}
 N -750 20 -718 20 {lab=CLK}
 N -582 20 -550 20 {lab=#net1}
@@ -104,18 +56,18 @@ N 735 50 762 50 {lab=PHI2}
 N 735 50 735 135 {lab=PHI2}
 N 735 135 940 135 {lab=PHI2}
 N 898 50 940 50 {lab=PHI2_B}
-N 0 490 82 490 {lab=VIN}
-N 258 490 360 490 {lab=A}
-N 360 490 462 490 {lab=A}
-N 360 490 360 585 {lab=A}
-N 360 645 360 695 {lab=VSS}
-N 638 490 660 490 {lab=VX}
-N 660 490 700 490 {lab=VX}
-N 700 490 870 490 {lab=VX}
-N 700 490 700 585 {lab=VX}
-N 700 645 700 695 {lab=VSS}
-N 660 370 660 490 {lab=VX}
-N 660 370 675 370 {lab=VX}
+N -740 490 -658 490 {lab=VIN}
+N -482 490 -380 490 {lab=A}
+N -380 490 -278 490 {lab=A}
+N -380 490 -380 585 {lab=A}
+N -380 645 -380 695 {lab=VSS}
+N -102 490 -80 490 {lab=VX}
+N -80 490 -40 490 {lab=VX}
+N -40 490 130 490 {lab=VX}
+N -40 490 -40 585 {lab=VX}
+N -40 645 -40 695 {lab=VSS}
+N -80 370 -80 490 {lab=VX}
+N -80 370 -65 370 {lab=VX}
 C {devices/iopin.sym} -780 -275 0 1 {name=p_vdd lab=VDD}
 C {devices/iopin.sym} -780 -235 0 1 {name=p_vss lab=VSS}
 C {devices/ipin.sym} -790 20 0 0 {name=p_clk lab=CLK}
@@ -180,30 +132,30 @@ C {inv_cell.sym} 830 50 0 0 {name=XBUF2B WN=2.0 WP=6.0 LCH=0.15}
 C {devices/lab_pin.sym} 830 -14 0 0 {name=lv_b2b lab=VDD}
 C {devices/lab_pin.sym} 830 114 0 0 {name=lg_b2b lab=VSS}
 C {devices/opin.sym} 940 50 0 0 {name=p_phi2b lab=PHI2_B}
-C {devices/ipin.sym} 10 490 0 0 {name=p_vin lab=VIN}
-C {tg_switch.sym} 170 490 0 0 {name=XTG1}
-C {devices/lab_pin.sym} 138 422 0 0 {name=l_tg1_pb lab=PHI1_B}
-C {devices/lab_pin.sym} 202 422 0 1 {name=l_tg1_vdd lab=VDD}
-C {devices/lab_pin.sym} 138 558 0 0 {name=l_tg1_p lab=PHI1}
-C {devices/lab_pin.sym} 202 558 0 1 {name=l_tg1_vss lab=VSS}
-C {sky130_fd_pr/cap_mim_m3_1.sym} 360 615 0 0 {name=C1 model=cap_mim_m3_1 W=4.85 L=9.85 MF=1}
-C {devices/lab_pin.sym} 360 695 0 0 {name=l_c1_vss lab=VSS}
-C {tg_switch.sym} 550 490 0 0 {name=XTG2}
-C {devices/lab_pin.sym} 518 422 0 0 {name=l_tg2_pb lab=PHI2_B}
-C {devices/lab_pin.sym} 582 422 0 1 {name=l_tg2_vdd lab=VDD}
-C {devices/lab_pin.sym} 518 558 0 0 {name=l_tg2_p lab=PHI2}
-C {devices/lab_pin.sym} 582 558 0 1 {name=l_tg2_vss lab=VSS}
-C {sky130_fd_pr/cap_mim_m3_1.sym} 700 615 0 0 {name=C2 model=cap_mim_m3_1 W=4.85 L=9.85 MF=8}
-C {devices/lab_pin.sym} 700 695 0 0 {name=l_c2_vss lab=VSS}
-C {tg_dummy.sym} 760 370 0 0 {name=XDUM2}
-C {devices/lab_pin.sym} 730 306 0 0 {name=l_d2_gp lab=PHI2}
-C {devices/lab_pin.sym} 790 306 0 1 {name=l_d2_vdd lab=VDD}
-C {devices/lab_pin.sym} 730 434 0 0 {name=l_d2_gn lab=PHI2_B}
-C {devices/lab_pin.sym} 790 434 0 1 {name=l_d2_vss lab=VSS}
-C {devices/opin.sym} 870 490 0 0 {name=p_vx lab=VX}
-C {lab_pin.sym} 320 490 1 0 {name=p1 sig_type=std_logic lab=A}
-C {sky130_fd_pr/corner.sym} -790 280 0 0 {name=CORNER only_toplevel=false corner=tt}
-C {code.sym} -640 290 0 0 {name=simulate only_toplevel=true value="
+C {devices/ipin.sym} -730 490 0 0 {name=p_vin lab=VIN}
+C {tg_switch.sym} -570 490 0 0 {name=XTG1}
+C {devices/lab_pin.sym} -602 422 0 0 {name=l_tg1_pb lab=PHI1_B}
+C {devices/lab_pin.sym} -538 422 0 1 {name=l_tg1_vdd lab=VDD}
+C {devices/lab_pin.sym} -602 558 0 0 {name=l_tg1_p lab=PHI1}
+C {devices/lab_pin.sym} -538 558 0 1 {name=l_tg1_vss lab=VSS}
+C {sky130_fd_pr/cap_mim_m3_1.sym} -380 615 0 0 {name=C1 model=cap_mim_m3_1 W=4.85 L=9.85 MF=1}
+C {devices/lab_pin.sym} -380 695 0 0 {name=l_c1_vss lab=VSS}
+C {tg_switch.sym} -190 490 0 0 {name=XTG2}
+C {devices/lab_pin.sym} -222 422 0 0 {name=l_tg2_pb lab=PHI2_B}
+C {devices/lab_pin.sym} -158 422 0 1 {name=l_tg2_vdd lab=VDD}
+C {devices/lab_pin.sym} -222 558 0 0 {name=l_tg2_p lab=PHI2}
+C {devices/lab_pin.sym} -158 558 0 1 {name=l_tg2_vss lab=VSS}
+C {sky130_fd_pr/cap_mim_m3_1.sym} -40 615 0 0 {name=C2 model=cap_mim_m3_1 W=4.85 L=9.85 MF=8}
+C {devices/lab_pin.sym} -40 695 0 0 {name=l_c2_vss lab=VSS}
+C {tg_dummy.sym} 20 370 0 0 {name=XDUM2}
+C {devices/lab_pin.sym} -10 306 0 0 {name=l_d2_gp lab=PHI2}
+C {devices/lab_pin.sym} 50 306 0 1 {name=l_d2_vdd lab=VDD}
+C {devices/lab_pin.sym} -10 434 0 0 {name=l_d2_gn lab=PHI2_B}
+C {devices/lab_pin.sym} 50 434 0 1 {name=l_d2_vss lab=VSS}
+C {devices/opin.sym} 130 490 0 0 {name=p_vx lab=VX}
+C {lab_pin.sym} -420 490 1 0 {name=p1 sig_type=std_logic lab=A}
+C {sky130_fd_pr/corner.sym} -1240 -340 0 0 {name=CORNER only_toplevel=false corner=tt}
+C {code.sym} -1090 -330 0 0 {name=simulate only_toplevel=true value="
 * --- 1. Nguon nuoi & Noi dat ---
 V_vss VSS 0 0
 V_vdd VDD VSS 1.8
@@ -232,8 +184,8 @@ V_white  VIN N3  TRNOISE(25m 1n 0 0)
     set ngbehavior=hsa
     set ng_nomodcheck
 
-    ; Chay 200us (10 chu ky cua song 50kHz), buoc toi da 2.5ns
-    tran 5n 200u 0 2.5n
+    ; Chay 100us (5 chu ky cua song 50kHz), buoc toi da 2.5ns
+    tran 5n 100u 0 2.5n
 
     ; Xoa vector rong va luu du lieu song ra file .raw
     remzerovec

@@ -1,0 +1,27 @@
+* SK2 Testbench 5: Nyquist Sampling & Aliasing (f_in = 9.85 MHz -> f_alias = 150 kHz)
+.lib "/opt/pdk/share/pdk/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.temp 27
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/top_sc_lpf_sk2_xschem.spice"
+.options reltol=1e-3 vntol=1e-5 abstol=1e-11 method=gear
+
+Vdd VDD 0 1.8
+Vss VSS 0 0.0
+Vclk CLK 0 pulse(0 1.8 5n 0.4n 0.4n 49.6n 100n)
+Ib VDD IB 30u
+Vin VIN_AL 0 sin(0.9 0.20 9850000 0 0 0)
+
+XDUT VIN_AL CLK IB VOUT VDD VSS top_sc_lpf_sk2
+CL VOUT 0 1p
+
+.ic v(VOUT)=0.9 v(XDUT.net5)=0.9 v(XDUT.XSC_SK2.net2)=0.9
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+set num_threads=1
+tran 0.5n 40.0u 0 1n
+write tb_sk2_alias.raw v(VIN_AL) v(VOUT)
+wrdata tb_sk2_alias.txt v(VIN_AL) v(VOUT)
+meas tran vout_pp pp v(VOUT) from=20.0u to=40.0u
+quit
+.endc
+.end

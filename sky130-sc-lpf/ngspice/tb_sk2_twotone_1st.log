@@ -1,0 +1,60 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * sk2 testbench 3b: two-tone interferer rejection on 1st-order sc lpf (comparison)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vss                                          0
+clk                                          0
+ib                                    0.669956
+vin_tt                                     0.9
+xdut.xclk.net1                             1.8
+xdut.xclk.net2                             1.8
+xdut.xclk.net15                    1.35856e-08
+xdut.xclk.xnand_a.net1               0.0475417
+xdut.xclk.net3                     9.95412e-07
+xdut.xclk.net14                            1.8
+xdut.xclk.xnand_b.net1             4.97706e-07
+xdut.xclk.net4                     1.35856e-08
+xdut.xclk.net5                             1.8
+xdut.xclk.net6                             1.8
+xdut.xclk.net7                     1.35856e-08
+xdut.xclk.net8                     1.35856e-08
+xdut.xclk.net9                             1.8
+xdut.xclk.net10                            1.8
+xdut.xclk.net11                    1.35856e-08
+xdut.xclk.net12                    1.35856e-08
+xdut.xclk.net13                            1.8
+xdut.net1                          2.79979e-07
+xdut.net2                                  1.8
+xdut.net3                                  1.8
+xdut.net4                          2.79979e-07
+xdut.xsc.net1                              0.9
+xdut.net5                                  0.9
+xdut.xota.net1                        0.686742
+vout                                       0.9
+xdut.xota.net2                        0.238273
+bvin#branch                        1.85442e-15
+vclk#branch                                  0
+vss#branch                         5.81734e-05
+vdd#branch                        -5.76428e-05
+
+
+No. of Data Rows : 142861
+ngspice-47 done

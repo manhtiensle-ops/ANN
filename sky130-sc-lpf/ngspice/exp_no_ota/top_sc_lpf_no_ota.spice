@@ -1,0 +1,17 @@
+* Experimental Subcircuit: top_sc_lpf_no_ota
+* Identical to top_sc_lpf in ngspice/top_sc_lpf_xschem.spice, EXCEPT:
+*   - XOTA (ota_5t) is completely removed.
+*   - Integrating capacitor node VX (formerly net5) is brought directly out to VOUT.
+* Does NOT modify any frozen project file.
+
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/top_sc_lpf_xschem.spice"
+
+.subckt top_sc_lpf_no_ota VIN CLK VOUT VDD VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin CLK
+*.ipin VIN
+*.opin VOUT
+XCLK CLK net1 net2 net3 net4 VDD VSS non_overlap_clk
+XSC VIN VOUT net1 net2 net3 net4 VDD VSS sc_core
+.ends

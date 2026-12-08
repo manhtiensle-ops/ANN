@@ -1,0 +1,42 @@
+* SK2 Testbench 2 (vbdum): Coherent FFT Dummy Switch Comparison
+.lib "/opt/pdk/share/pdk/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.temp 27
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/non_overlap_clk_xschem.spice"
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/tg_switch_xschem.spice"
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/tg_dummy_xschem.spice"
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/ota_5t_xschem.spice"
+.options reltol=1e-3 vntol=1e-5 abstol=1e-11 method=gear
+
+.subckt sc_sk2_core_vbdum VIN VOUT VB PHI1 PHI1_B PHI2 PHI2_B VDD VSS
+XTG1 VIN net1 PHI1 PHI1_B VDD VSS tg_switch
+XCS1 net1 VSS sky130_fd_pr__cap_mim_m3_1 W=4.85 L=9.85 MF=1
+XTG2 net1 net2 PHI2 PHI2_B VDD VSS tg_switch
+XCA net2 VOUT sky130_fd_pr__cap_mim_m3_1 W=4.85 L=9.85 MF=10 m=10
+XTG3 net2 net3 PHI1 PHI1_B VDD VSS tg_switch
+XCS2 net3 VSS sky130_fd_pr__cap_mim_m3_1 W=4.85 L=9.85 MF=1
+XTG4 net3 VB PHI2 PHI2_B VDD VSS tg_switch
+XCB VB VSS sky130_fd_pr__cap_mim_m3_1 W=4.85 L=9.85 MF=5 m=5
+XDUM_B VB PHI2_B PHI2 VDD VSS tg_dummy
+.ends
+
+Vdd VDD 0 1.8
+Vss VSS 0 0.0
+Vclk CLK 0 pulse(0 1.8 5n 0.4n 0.4n 49.6n 100n)
+Ib VDD IB 30u
+Vin VIN_COH 0 sin(0.9 0.20 58593.75 0 0 0)
+
+XCLK CLK n1 n2 n3 n4 VDD VSS non_overlap_clk
+XSC VIN_COH VOUT vb n1 n2 n3 n4 VDD VSS sc_sk2_core_vbdum
+XOTA vb VOUT IB VOUT VDD VSS ota_5t
+CL VOUT 0 1p
+
+.ic v(VOUT)=0.9 v(vb)=0.9 v(XSC.net2)=0.9
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+set num_threads=1
+tran 2n 64.0u 0 2n
+wrdata tb_sk2_fft_vbdum.txt v(VIN_COH) v(VOUT)
+quit
+.endc
+.end

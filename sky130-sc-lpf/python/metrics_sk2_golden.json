@@ -1,0 +1,107 @@
+{
+  "topology": "2nd-Order Passive SC Sallen-Key + Single 5T-OTA Unity Buffer",
+  "specs": {
+    "VDD_V": 1.8,
+    "VCM_V": 0.9,
+    "f_clk_Hz": 10000000.0,
+    "T_clk_s": 1e-07,
+    "CS1_F": 1e-13,
+    "CS2_F": 1e-13,
+    "CA_F": 1e-12,
+    "CB_F": 5e-13,
+    "CA_to_CB_ratio": 2.0,
+    "total_MIM_units": 17,
+    "R1_eq_ohm": 1000000.0,
+    "R2_eq_ohm": 1000000.0,
+    "Q_continuous_Butterworth": 0.7071067811865476,
+    "Q_discrete_Z": 0.6456602658730787,
+    "pole_radius_z": 0.9090909090909091,
+    "pole_angle_deg": 4.461597535675755,
+    "fc_RC2_continuous_Hz": 225079.07903927655,
+    "fc_SC2_discrete_Hz": 177629.7863799353,
+    "fc_SC2_with_AOL41p6dB_abs_Hz": 174483.9719117658,
+    "fc_SC2_with_AOL41p6dB_rel_Hz": 176257.69758453162,
+    "G_DC_with_AOL41p6dB_dB": -0.0718310516443986,
+    "explicit_vs_lfilter_max_err_V": 2.220446049250313e-15
+  },
+  "z_transfer_function": {
+    "b": [
+      0.0,
+      0.013774104683195596
+    ],
+    "a": [
+      1.0,
+      -1.81267217630854,
+      0.8264462809917356
+    ],
+    "DC_gain_linear": 1.0000000000000062
+  },
+  "frequency_benchmarks": {
+    "peak_gain_dB": -4.4854712672091535e-05,
+    "peaking_dB": 0.0,
+    "gain_50kHz_SK2_dB": -0.12862186961980804,
+    "gain_50kHz_SC1_dB": -0.2981189758262403,
+    "gain_2MHz_SK2_dB": -39.22017762901338,
+    "gain_2MHz_SC1_dB": -20.021727719217605,
+    "extra_2MHz_rejection_dB": 19.198449909795773,
+    "slope_500k_to_1M_dB_per_dec": -38.35143468299759,
+    "slope_400k_to_1p56M_dB_per_dec": -37.89084531558304
+  },
+  "step_response_0p7_to_1p1V": {
+    "overshoot_pct": 2.141788601615069,
+    "peak_V": 1.1085671544064604,
+    "t_peak_us": 4.0,
+    "t_rise_10_90_us": 1.9000000000000001,
+    "t_settle_1pct_us": 5.300000000000001
+  },
+  "twotone_50k_plus_2M": {
+    "residual_2MHz_peak_SK2_mV": 1.3127207937233263,
+    "residual_2MHz_peak_SC1_mV": 11.970019560185293,
+    "steady_vpp_SK2_V": 0.5929813221075653,
+    "steady_vpp_SC1_V": 0.6016104524055552
+  },
+  "coherent_fft_512_58kHz": {
+    "N_fft": 512,
+    "M_sig": 3,
+    "f_in_Hz": 58593.75,
+    "DC_mean_V": 0.9000000000000048,
+    "V_out_rms_V": 0.13844538770033618,
+    "V_out_peak_V": 0.19579134493381672,
+    "SNR_dB": 304.3209896005719,
+    "SNDR_dB": 282.6507283203822,
+    "SFDR_dB": 286.6735645069979,
+    "THD_dB": -282.68039306242036,
+    "THD_pct": 7.344806299652361e-13,
+    "ENOB_bits": 46.659589421990404,
+    "harmonics_dBc": {
+      "H2_dBc": -285.14148291796175,
+      "H3_dBc": -284.60976092412005,
+      "H4_dBc": -288.6091310953413,
+      "H5_dBc": -293.62846507442634,
+      "H6_dBc": -298.3314004754484,
+      "H7_dBc": -301.66526124471386
+    }
+  },
+  "coherent_fft_16384_50kHz": {
+    "N_fft": 16384,
+    "M_sig": 83,
+    "f_in_Hz": 50659.1796875,
+    "DC_mean_V": 0.9,
+    "V_out_rms_V": 0.13928086464242728,
+    "V_out_peak_V": 0.19697288775637195,
+    "SNR_dB": 291.47501588558254,
+    "SNDR_dB": 291.3912045396564,
+    "SFDR_dB": 300.0084499587577,
+    "THD_dB": -308.5778577831147,
+    "THD_pct": 3.724835612305021e-14,
+    "ENOB_bits": 48.11149577070705,
+    "harmonics_dBc": {
+      "H2_dBc": -310.14100416393427,
+      "H3_dBc": -317.9403406116051,
+      "H4_dBc": -321.03643594716107,
+      "H5_dBc": -323.0853287031657,
+      "H6_dBc": -321.94891438856104,
+      "H7_dBc": -321.7425335518538
+    }
+  }
+}

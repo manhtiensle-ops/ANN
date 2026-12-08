@@ -1,6 +1,2 @@
-# Project-local xschemrc for sky130-sc-lpf
-source /foss/pdks/sky130A/libs.tech/xschem/xschemrc
-set SKYWATER_MODELS /foss/pdks/sky130A/libs.tech/combined
-append XSCHEM_LIBRARY_PATH :/headless/ANN/sky130-sc-lpf/xschem
-set netlist_dir /headless/ANN/sky130-sc-lpf/ngspice
-set local_netlist_dir 0
+# Project-local xschemrc for sky130-sc-lpf/xschem/mytb (delegates to parent xschem/xschemrc)
+source "[file dirname [file dirname [file normalize [info script]]]]/xschemrc"

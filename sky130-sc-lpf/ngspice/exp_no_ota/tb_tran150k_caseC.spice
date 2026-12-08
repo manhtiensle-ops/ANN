@@ -1,0 +1,30 @@
+* Experiment Transient (150 kHz, Ain=0.20 V) — Case C: No 5T-OTA, CL = 1 pF (Standard Load)
+.lib "/opt/pdk/share/pdk/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.temp 27
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/exp_no_ota/top_sc_lpf_no_ota.spice"
+.options reltol=1e-3 vntol=1e-5 abstol=1e-11 method=gear
+
+Vdd VDD 0 1.8
+Vss VSS 0 0.0
+Vclk CLK 0 pulse(0 1.8 5n 0.4n 0.4n 49.6n 100n)
+Vin VIN 0 sin(0.9 0.20 150000 0 0 0)
+
+XDUT VIN CLK VOUT VDD VSS top_sc_lpf_no_ota
+CL VOUT 0 1p
+
+.ic v(VOUT)=0.9
+
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+set num_threads=1
+tran 2n 60.0u 0 2n
+wrdata tb_tran150k_caseC.txt v(VIN) v(VOUT)
+meas tran vout_max max v(VOUT) from=40.0u to=60.0u
+meas tran vout_min min v(VOUT) from=40.0u to=60.0u
+meas tran vout_dc  avg v(VOUT) from=40.0u to=60.0u
+let vout_pp = vout_max - vout_min
+print vout_pp
+quit
+.endc
+.end

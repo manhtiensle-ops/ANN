@@ -1,0 +1,42 @@
+v {xschem version=3.4.6 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @@VIN @@VOUT @@VB @@PHI1 @@PHI1_B @@PHI2 @@PHI2_B @@VDD @@VSS @symname"
+template="name=X1"
+}
+V {}
+S {}
+E {}
+L 4 -125 -90 125 -90 {}
+L 4 125 -90 125 90 {}
+L 4 125 90 -125 90 {}
+L 4 -125 90 -125 -90 {}
+T {@name} 125 -106 0 1 0.20 0.20 {}
+T {SC SALLEN-KEY CORE (2ND)} 0 0 0 0 0.21 0.21 {hcenter=true vcenter=true layer=7}
+L 4 -145 -40 -125 -40 {}
+B 5 -147.5 -42.5 -142.5 -37.5 {name=VIN dir=in}
+T {VIN} -119 -45 0 0 0.17 0.17 {}
+L 4 -145 -12 -125 -12 {}
+B 5 -147.5 -14.5 -142.5 -9.5 {name=PHI1 dir=in}
+T {PHI1} -119 -17 0 0 0.17 0.17 {}
+L 4 -145 14 -125 14 {}
+B 5 -147.5 11.5 -142.5 16.5 {name=PHI1_B dir=in}
+T {PHI1_B} -119 9 0 0 0.17 0.17 {}
+L 4 -145 40 -125 40 {}
+B 5 -147.5 37.5 -142.5 42.5 {name=PHI2 dir=in}
+T {PHI2} -119 35 0 0 0.17 0.17 {}
+L 4 -145 66 -125 66 {}
+B 5 -147.5 63.5 -142.5 68.5 {name=PHI2_B dir=in}
+T {PHI2_B} -119 61 0 0 0.17 0.17 {}
+L 4 125 -40 145 -40 {}
+B 5 142.5 -42.5 147.5 -37.5 {name=VB dir=out}
+T {VB} 119 -45 0 1 0.17 0.17 {}
+L 4 125 35 145 35 {}
+B 5 142.5 32.5 147.5 37.5 {name=VOUT dir=in}
+T {VOUT} 119 30 0 1 0.17 0.17 {}
+L 4 0 -120 0 -90 {}
+B 5 -2.5 -122.5 2.5 -117.5 {name=VDD dir=inout}
+T {VDD} 0 -84 0 0 0.15 0.15 {hcenter=true}
+L 4 0 90 0 120 {}
+B 5 -2.5 117.5 2.5 122.5 {name=VSS dir=inout}
+T {VSS} 0 74 0 0 0.15 0.15 {hcenter=true}

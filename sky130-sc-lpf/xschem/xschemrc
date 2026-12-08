@@ -1,6 +1,30 @@
 # Project-local xschemrc for sky130-sc-lpf
-source /foss/pdks/sky130A/libs.tech/xschem/xschemrc
-set SKYWATER_MODELS /foss/pdks/sky130A/libs.tech/combined
-append XSCHEM_LIBRARY_PATH :/headless/ANN/sky130-sc-lpf/xschem
-set netlist_dir /headless/ANN/sky130-sc-lpf/ngspice
+set _xschem_dir [file dirname [file normalize [info script]]]
+set _proj_dir [file dirname $_xschem_dir]
+
+# Resolve PDK_ROOT portably (prefer existing env PDK_ROOT if sky130A exists there)
+set _pdk_candidates {}
+if {[info exists ::env(PDK_ROOT)] && $::env(PDK_ROOT) ne ""} {
+  lappend _pdk_candidates $::env(PDK_ROOT)
+}
+lappend _pdk_candidates /opt/pdk/share/pdk /foss/pdks /usr/share/pdk /usr/local/share/pdk $::env(HOME)/share/pdk
+
+set _pdk_root ""
+foreach _cand $_pdk_candidates {
+  if {[file exists "${_cand}/sky130A/libs.tech/xschem/xschemrc"]} {
+    set _pdk_root $_cand
+    break
+  }
+}
+if {$_pdk_root eq ""} {
+  return -code error "Cannot locate sky130A/libs.tech/xschem/xschemrc in PDK_ROOT or standard PDK directories"
+}
+
+set ::env(PDK_ROOT) $_pdk_root
+set ::env(PDK) sky130A
+
+source "${_pdk_root}/sky130A/libs.tech/xschem/xschemrc"
+set SKYWATER_MODELS "${_pdk_root}/sky130A/libs.tech/combined"
+append XSCHEM_LIBRARY_PATH ":${_xschem_dir}"
+set netlist_dir "${_proj_dir}/ngspice"
 set local_netlist_dir 0

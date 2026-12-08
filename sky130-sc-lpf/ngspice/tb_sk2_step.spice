@@ -1,0 +1,31 @@
+* SK2 Testbench 4: Large-Signal Step Response (0.70 V -> 1.10 V, CL=1 pF)
+.lib "/opt/pdk/share/pdk/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.temp 27
+.include "/home/aic/ANN/sky130-sc-lpf/ngspice/top_sc_lpf_sk2_xschem.spice"
+.options reltol=1e-3 vntol=1e-5 abstol=1e-11 method=gear
+
+Vdd VDD 0 1.8
+Vss VSS 0 0.0
+Vclk CLK 0 pulse(0 1.8 5n 0.4n 0.4n 49.6n 100n)
+Ib VDD IB 30u
+Vin VIN_STEP 0 pwl(0 0.70 5.0u 0.70 5.002u 1.10 20.0u 1.10)
+
+XDUT VIN_STEP CLK IB VOUT VDD VSS top_sc_lpf_sk2
+CL VOUT 0 1p
+
+.ic v(VOUT)=0.70 v(XDUT.net5)=0.70 v(XDUT.XSC_SK2.net2)=0.70
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+set num_threads=1
+tran 1n 20.0u 0 2n
+let va = v(XDUT.XSC_SK2.net2)
+let vb = v(XDUT.net5)
+write tb_sk2_step.raw v(VIN_STEP) va vb v(VOUT)
+wrdata tb_sk2_step.txt v(VIN_STEP) v(VOUT) va vb
+meas tran v_init avg v(VOUT) from=4.0u to=4.95u
+meas tran v_peak max v(VOUT) from=5.0u to=20.0u
+meas tran v_final avg v(VOUT) from=18.0u to=20.0u
+quit
+.endc
+.end
