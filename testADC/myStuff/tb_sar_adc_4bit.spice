@@ -1,0 +1,205 @@
+** sch_path: /headless/ANN/testADC/myStuff/tb_sar_adc_4bit.sch
+**.subckt tb_sar_adc_4bit
+x_adc V_in V_ref CLK_SYS RST V_dd 0 EOC B3 B2 B1 B0 V_dac sar_adc_4bit
+Vdd V_dd 0 1.8
+Vref V_ref 0 0.9
+Vin V_in 0 SIN(0.9 0.85 200k)
+Vclk CLK_SYS 0 PULSE(0 1.8 0 100p 100p 25n 50n)
+Vrst RST 0 PWL(0 1.8 15n 1.8 20n 0)
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+
+.tran 0.5n 2u
+.save v(v_in) v(v_dac) v(eoc) v(b3) v(b2) v(b1) v(b0) v(clk_sys) v(rst)
+.control
+  run
+  plot v(v_in) v(v_dac) v(eoc)+2
+  plot v(b3)+6 v(b2)+4 v(b1)+2 v(b0)
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  sar_adc_4bit.sym # of pins=12
+** sym_path: /headless/ANN/testADC/myStuff/sar_adc_4bit.sym
+** sch_path: /headless/ANN/testADC/myStuff/sar_adc_4bit.sch
+.subckt sar_adc_4bit V_in V_ref CLK_SYS RST V_dd GND EOC B3 B2 B1 B0 V_dac
+*.ipin V_in
+*.ipin V_ref
+*.ipin CLK_SYS
+*.ipin RST
+*.iopin V_dd
+*.iopin GND
+*.opin EOC
+*.opin B3
+*.opin B2
+*.opin B1
+*.opin B0
+*.opin V_dac
+x_tg V_in SAMPLE SAMPLE_B V_dac V_dd GND tg_switch
+x_dac B3 B2 B1 B0 V_dac GND cdac_4bit
+x_comp V_dac V_ref CLK_COMP COMP_OUT OUTN V_dd GND comparator_strongarm
+x_sar CLK_SYS RST COMP_OUT SAMPLE SAMPLE_B CLK_COMP B3 B2 B1 B0 EOC V_dd GND sar_logic_4bit
+.ends
+
+
+* expanding   symbol:  tg_switch.sym # of pins=6
+** sym_path: /headless/ANN/testADC/myStuff/tg_switch.sym
+** sch_path: /headless/ANN/testADC/myStuff/tg_switch.sch
+.subckt tg_switch V_in CLK CLKB V_out V_dd GND
+*.ipin V_in
+*.ipin CLK
+*.ipin CLKB
+*.opin V_out
+*.iopin V_dd
+*.iopin GND
+XM1 V_in CLK V_out GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XM2 V_out CLKB V_in V_dd sky130_fd_pr__pfet_01v8 L=0.15 W='2.5 * 1 ' nf=1 ad=0.725 as=0.725 pd=5.58 ps=5.58 nrd=0.116 nrs=0.116 sa=0
++ sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  cdac_4bit.sym # of pins=6
+** sym_path: /headless/ANN/testADC/myStuff/cdac_4bit.sym
+** sch_path: /headless/ANN/testADC/myStuff/cdac_4bit.sch
+.subckt cdac_4bit B3 B2 B1 B0 V_dac GND
+*.opin V_dac
+*.ipin B3
+*.ipin B2
+*.ipin B1
+*.ipin B0
+*.iopin GND
+XC3 V_dac B3 sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=8 m=8
+XC2 V_dac B2 sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=4 m=4
+XC1 V_dac B1 sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=2 m=2
+XC0 V_dac B0 sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=1
+XC_dummy V_dac GND sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=1
+.ends
+
+
+* expanding   symbol:  comparator_strongarm.sym # of pins=7
+** sym_path: /headless/ANN/testADC/myStuff/comparator_strongarm.sym
+** sch_path: /headless/ANN/testADC/myStuff/comparator_strongarm.sch
+.subckt comparator_strongarm VIP VIN CLK_COMP OUTP OUTN V_dd GND
+*.ipin VIP
+*.ipin VIN
+*.ipin CLK_COMP
+*.opin OUTP
+*.opin OUTN
+*.iopin V_dd
+*.iopin GND
+XM0 S_tail CLK_COMP GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0
++ sb=0 sd=0 mult=2 m=2
+XM1 D1 VIP S_tail GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0 sd=0
++ mult=2 m=2
+XM2 D2 VIN S_tail GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0 sd=0
++ mult=2 m=2
+XM3 OUTN OUTP D1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=2 m=2
+XM4 OUTP OUTN D2 GND sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=2 m=2
+XM5 OUTN OUTP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+XM6 OUTP OUTN V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+XM7 OUTN CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM8 OUTP CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM9 D1 CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM10 D2 CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  sar_logic_4bit.sym # of pins=13
+** sym_path: /headless/ANN/testADC/myStuff/sar_logic_4bit.sym
+** sch_path: /headless/ANN/testADC/myStuff/sar_logic_4bit.sch
+.subckt sar_logic_4bit CLK_SYS RST COMP_OUT SAMPLE SAMPLE_B CLK_COMP B3 B2 B1 B0 EOC V_dd GND
+*.ipin CLK_SYS
+*.ipin RST
+*.ipin COMP_OUT
+*.iopin V_dd
+*.iopin GND
+*.opin SAMPLE
+*.opin SAMPLE_B
+*.opin CLK_COMP
+*.opin B3
+*.opin B2
+*.opin B1
+*.opin B0
+*.opin EOC
+R_CLK_SYS 0 CLK_SYS 1e12
+R_RST 0 RST 1e12
+R_COMP_OUT 0 COMP_OUT 1e12
+R_V_dd 0 V_dd 1e12
+R_GND 0 GND 1e12
+R_SAMPLE SAMPLE 0 1e12
+R_SAMPLE_B SAMPLE_B 0 1e12
+R_CLK_COMP CLK_COMP 0 1e12
+R_B3 B3 0 1e12
+R_B2 B2 0 1e12
+R_B1 B1 0 1e12
+R_B0 B0 0 1e12
+R_EOC EOC 0 1e12
+**** begin user architecture code
+
+
+.include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+
+* Invert RST and CLK_SYS
+Xinv_rst RST GND GND V_dd V_dd RST_B sky130_fd_sc_hd__inv_1
+Xinv_clk CLK_SYS GND GND V_dd V_dd CLK_B sky130_fd_sc_hd__inv_1
+
+* 6-state ring counter: Q0 (SAMPLE), Q1, Q2, Q3, Q4, Q5 (EOC)
+Xinv_q5 EOC GND GND V_dd V_dd Q5_B sky130_fd_sc_hd__inv_1
+Xff0 CLK_SYS Q5_B RST_B GND GND V_dd V_dd SAMPLE_B sky130_fd_sc_hd__dfrtp_1
+Xinv_q0 SAMPLE_B GND GND V_dd V_dd SAMPLE sky130_fd_sc_hd__inv_1
+
+Xff1 CLK_SYS SAMPLE RST_B GND GND V_dd V_dd Q1 sky130_fd_sc_hd__dfrtp_1
+Xff2 CLK_SYS Q1 RST_B GND GND V_dd V_dd Q2 sky130_fd_sc_hd__dfrtp_1
+Xff3 CLK_SYS Q2 RST_B GND GND V_dd V_dd Q3 sky130_fd_sc_hd__dfrtp_1
+Xff4 CLK_SYS Q3 RST_B GND GND V_dd V_dd Q4 sky130_fd_sc_hd__dfrtp_1
+Xff5 CLK_SYS Q4 RST_B GND GND V_dd V_dd EOC sky130_fd_sc_hd__dfrtp_1
+
+* CLK_COMP logic: Active in cycles 1..4 during CLK_B (when CLK_SYS is low)
+Xnor_q0_q5 SAMPLE EOC GND GND V_dd V_dd NOT_Q0_OR_Q5 sky130_fd_sc_hd__nor2_1
+Xmux_clk_comp GND CLK_B NOT_Q0_OR_Q5 GND GND V_dd V_dd CLK_COMP sky130_fd_sc_hd__mux2_1
+
+* Bit 3 slice (Trial in Q1):
+Xmux_dhold3 B3_REG GND SAMPLE GND GND V_dd V_dd D_HOLD3 sky130_fd_sc_hd__mux2_1
+Xmux_d3 D_HOLD3 COMP_OUT Q1 GND GND V_dd V_dd D3 sky130_fd_sc_hd__mux2_1
+Xff_b3 CLK_SYS D3 RST_B GND GND V_dd V_dd B3_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b3_cand B3_REG V_dd Q1 GND GND V_dd V_dd B3_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b3 B3_CAND GND SAMPLE GND GND V_dd V_dd B3 sky130_fd_sc_hd__mux2_1
+
+* Bit 2 slice (Trial in Q2):
+Xmux_dhold2 B2_REG GND SAMPLE GND GND V_dd V_dd D_HOLD2 sky130_fd_sc_hd__mux2_1
+Xmux_d2 D_HOLD2 COMP_OUT Q2 GND GND V_dd V_dd D2 sky130_fd_sc_hd__mux2_1
+Xff_b2 CLK_SYS D2 RST_B GND GND V_dd V_dd B2_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b2_cand B2_REG V_dd Q2 GND GND V_dd V_dd B2_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b2 B2_CAND GND SAMPLE GND GND V_dd V_dd B2 sky130_fd_sc_hd__mux2_1
+
+* Bit 1 slice (Trial in Q3):
+Xmux_dhold1 B1_REG GND SAMPLE GND GND V_dd V_dd D_HOLD1 sky130_fd_sc_hd__mux2_1
+Xmux_d1 D_HOLD1 COMP_OUT Q3 GND GND V_dd V_dd D1 sky130_fd_sc_hd__mux2_1
+Xff_b1 CLK_SYS D1 RST_B GND GND V_dd V_dd B1_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b1_cand B1_REG V_dd Q3 GND GND V_dd V_dd B1_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b1 B1_CAND GND SAMPLE GND GND V_dd V_dd B1 sky130_fd_sc_hd__mux2_1
+
+* Bit 0 slice (Trial in Q4):
+Xmux_dhold0 B0_REG GND SAMPLE GND GND V_dd V_dd D_HOLD0 sky130_fd_sc_hd__mux2_1
+Xmux_d0 D_HOLD0 COMP_OUT Q4 GND GND V_dd V_dd D0 sky130_fd_sc_hd__mux2_1
+Xff_b0 CLK_SYS D0 RST_B GND GND V_dd V_dd B0_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b0_cand B0_REG V_dd Q4 GND GND V_dd V_dd B0_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b0 B0_CAND GND SAMPLE GND GND V_dd V_dd B0 sky130_fd_sc_hd__mux2_1
+
+
+**** end user architecture code
+.ends
+
+.end

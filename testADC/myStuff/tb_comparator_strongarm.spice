@@ -1,0 +1,59 @@
+** sch_path: /headless/ANN/testADC/myStuff/tb_comparator_strongarm.sch
+**.subckt tb_comparator_strongarm
+x1 VIP VIN CLK_COMP OUTP OUTN V_dd 0 comparator_strongarm
+Cload1 OUTP 0 20f
+Cload2 OUTN 0 20f
+Vdd V_dd 0 1.8
+Vref VIN 0 0.9
+Vip VIP 0 PWL(0 0.85 45n 0.85 55n 0.95 100n 0.95)
+Vclk CLK_COMP 0 PULSE(0 1.8 10n 100p 100p 10n 20n)
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+
+.tran 0.1n 100n
+.control
+  run
+  plot v(clk_comp) v(vip) v(vin) v(outp) v(outn)
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  comparator_strongarm.sym # of pins=7
+** sym_path: /headless/ANN/testADC/myStuff/comparator_strongarm.sym
+** sch_path: /headless/ANN/testADC/myStuff/comparator_strongarm.sch
+.subckt comparator_strongarm VIP VIN CLK_COMP OUTP OUTN V_dd GND
+*.ipin VIP
+*.ipin VIN
+*.ipin CLK_COMP
+*.opin OUTP
+*.opin OUTN
+*.iopin V_dd
+*.iopin GND
+XM0 S_tail CLK_COMP GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0
++ sb=0 sd=0 mult=2 m=2
+XM1 D1 VIP S_tail GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0 sd=0
++ mult=2 m=2
+XM2 D2 VIN S_tail GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0 sd=0
++ mult=2 m=2
+XM3 OUTN OUTP D1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=2 m=2
+XM4 OUTP OUTN D2 GND sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=2 m=2
+XM5 OUTN OUTP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+XM6 OUTP OUTN V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+XM7 OUTN CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM8 OUTP CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM9 D1 CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XM10 D2 CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+.ends
+
+.end

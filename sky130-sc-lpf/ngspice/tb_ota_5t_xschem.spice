@@ -1,0 +1,86 @@
+** sch_path: /headless/ANN/sky130-sc-lpf/xschem/tb_ota_5t.sch
+**.subckt tb_ota_5t
+Vdd VDD 0 1.8
+Vss VSS 0 0.0
+Vcm VCM 0 0.9
+Ib1 VDD IB1 30u
+Vac INP1 VCM dc 0 ac 1
+XOTA_AC INP1 INN1 IB1 VOUT_AC VDD VSS ota_5t
+CL1 VOUT_AC 0 1p
+Lfb VOUT_AC INN1 1G
+Cfb INN1 0 1G
+Vstep INP2 0 pulse(0.70 1.10 40n 0.5n 0.5n 160n 360n)
+Ib2 VDD IB2 30u
+XOTA_TR INP2 VOUT_TR IB2 VOUT_TR VDD VSS ota_5t
+CL2 VOUT_TR 0 1p
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  ota_5t.sym # of pins=6
+** sym_path: /headless/ANN/sky130-sc-lpf/xschem/ota_5t.sym
+** sch_path: /headless/ANN/sky130-sc-lpf/xschem/ota_5t.sch
+.subckt ota_5t INP INN IBIAS VOUT VDD VSS
+*.iopin VDD
+*.opin VOUT
+*.ipin INP
+*.ipin INN
+*.ipin IBIAS
+*.iopin VSS
+XM3 net1 net1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.80 W=16.0 nf=4 ad=2.32 as=3.48 pd=17.16 ps=25.74 nrd=0.018125 nrs=0.018125 sa=0
++ sb=0 sd=0 mult=1
+XM4 VOUT net1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.80 W=16.0 nf=4 ad=2.32 as=3.48 pd=17.16 ps=25.74 nrd=0.018125 nrs=0.018125 sa=0
++ sb=0 sd=0 mult=1
+XM1 net1 INP net2 VSS sky130_fd_pr__nfet_01v8 L=0.80 W=32.0 nf=8 ad=4.64 as=5.8 pd=34.32 ps=42.9 nrd=0.0090625 nrs=0.0090625 sa=0
++ sb=0 sd=0 mult=1
+XM2 VOUT INN net2 VSS sky130_fd_pr__nfet_01v8 L=0.80 W=32.0 nf=8 ad=4.64 as=5.8 pd=34.32 ps=42.9 nrd=0.0090625 nrs=0.0090625 sa=0
++ sb=0 sd=0 mult=1
+XM5 net2 IBIAS VSS VSS sky130_fd_pr__nfet_01v8 L=1.00 W=24.0 nf=6 ad=3.48 as=4.64 pd=25.74 ps=34.32 nrd=0.0120833333333333
++ nrs=0.0120833333333333 sa=0 sb=0 sd=0 mult=1
+XM6 IBIAS IBIAS VSS VSS sky130_fd_pr__nfet_01v8 L=1.00 W=24.0 nf=6 ad=3.48 as=4.64 pd=25.74 ps=34.32 nrd=0.0120833333333333
++ nrs=0.0120833333333333 sa=0 sb=0 sd=0 mult=1
+.ends
+
+**** begin user architecture code
+
+.temp 27
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+op
+print v(VOUT_AC)
+let m1_m = @m.xota_ac.xm1.msky130_fd_pr__nfet_01v8[vds]
++ - @m.xota_ac.xm1.msky130_fd_pr__nfet_01v8[vdsat]
+let m2_m = @m.xota_ac.xm2.msky130_fd_pr__nfet_01v8[vds]
++ - @m.xota_ac.xm2.msky130_fd_pr__nfet_01v8[vdsat]
+let m3_m = @m.xota_ac.xm3.msky130_fd_pr__pfet_01v8[vds]
++ - @m.xota_ac.xm3.msky130_fd_pr__pfet_01v8[vdsat]
+let m4_m = @m.xota_ac.xm4.msky130_fd_pr__pfet_01v8[vds]
++ - @m.xota_ac.xm4.msky130_fd_pr__pfet_01v8[vdsat]
+let m5_m = @m.xota_ac.xm5.msky130_fd_pr__nfet_01v8[vds]
++ - @m.xota_ac.xm5.msky130_fd_pr__nfet_01v8[vdsat]
+print m1_m m2_m m3_m m4_m m5_m
+ac dec 100 10 1G
+set units=degrees
+let gain_db = vdb(VOUT_AC)
+let phase_deg = vp(VOUT_AC)
+write tb_ota_5t_ac_xschem.raw gain_db phase_deg
+meas ac aol_db find gain_db at=100
+meas ac gbw_hz when gain_db=0
+meas ac ph_at_gbw find phase_deg when gain_db=0
+let pm_deg = 180 + ph_at_gbw
+print pm_deg
+tran 50p 360n
+write tb_ota_5t_tran_xschem.raw v(INP2) v(VOUT_TR)
+meas tran t_sr_r trig v(VOUT_TR) val=0.74 td=35n rise=1
++ targ v(VOUT_TR) val=1.06 td=35n rise=1
+meas tran t_sr_f trig v(VOUT_TR) val=1.06 td=195n fall=1
++ targ v(VOUT_TR) val=0.74 td=195n fall=1
+let sr_rise_v_us = 0.32 / (t_sr_r * 1e6)
+let sr_fall_v_us = 0.32 / (t_sr_f * 1e6)
+print sr_rise_v_us sr_fall_v_us
+.endc
+
+**** end user architecture code
+.end

@@ -1,0 +1,78 @@
+** sch_path: /headless/ANN/testADC/myStuff/sar_adc_4bit_flat.sch
+**.subckt sar_adc_4bit_flat V_in V_ref CLK_SYS RST V_dd GND EOC B3 B2 B1 B0 V_dac
+*.ipin V_in
+*.ipin V_ref
+*.ipin CLK_SYS
+*.ipin RST
+*.iopin V_dd
+*.iopin GND
+*.opin EOC
+*.opin B3
+*.opin B2
+*.opin B1
+*.opin B0
+*.opin V_dac
+XM_TG_N V_in SAMPLE V_dac GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1
+XM_TG_P V_dac SAMPLE_B V_in V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2.5 nf=1 ad=0.725 as=0.725 pd=5.58 ps=5.58 nrd=0.116 nrs=0.116
++ sa=0 sb=0 sd=0 mult=1
+XC3 V_dac B3_DRV sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=8 m=8
+XC2 V_dac B2_DRV sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=4 m=4
+XC1 V_dac B1_DRV sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=2 m=2
+XC0 V_dac B0_DRV sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=1
+XC_dummy V_dac GND sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=1
+Xbuf3 B3 GND GND V_dd V_dd B3_DRV sky130_fd_sc_hd__buf_2
+Xbuf2 B2 GND GND V_dd V_dd B2_DRV sky130_fd_sc_hd__buf_2
+Xbuf1 B1 GND GND V_dd V_dd B1_DRV sky130_fd_sc_hd__buf_2
+Xbuf0 B0 GND GND V_dd V_dd B0_DRV sky130_fd_sc_hd__buf_2
+XM0_comp S_tail CLK_COMP GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625
++ sa=0 sb=0 sd=0 mult=2 m=2
+XM1_comp D1 V_dac S_tail GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0
++ sb=0 sd=0 mult=2 m=2
+XM2_comp D2 V_ref S_tail GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0
++ sb=0 sd=0 mult=2 m=2
+XM3_comp OUTN OUTP D1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=2 m=2
+XM4_comp OUTP OUTN D2 GND sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=2 m=2
+XM5_comp OUTN OUTP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+XM6_comp OUTP OUTN V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+XM7_comp OUTN CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0
++ sb=0 sd=0 mult=1
+XM8_comp OUTP CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0
++ sb=0 sd=0 mult=1
+XM9_comp D1 CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0
++ sb=0 sd=0 mult=1
+XM10_comp D2 CLK_COMP V_dd V_dd sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0
++ sb=0 sd=0 mult=1
+Xinv_rst RST GND GND V_dd V_dd RST_B sky130_fd_sc_hd__inv_1
+Xinv_clk CLK_SYS GND GND V_dd V_dd CLK_B sky130_fd_sc_hd__inv_1
+Xinv_q5 EOC GND GND V_dd V_dd Q5_B sky130_fd_sc_hd__inv_1
+Xff0 CLK_SYS Q5_B RST_B GND GND V_dd V_dd SAMPLE_B sky130_fd_sc_hd__dfrtp_1
+Xinv_q0 SAMPLE_B GND GND V_dd V_dd SAMPLE sky130_fd_sc_hd__inv_1
+Xff1 CLK_SYS SAMPLE RST_B GND GND V_dd V_dd Q1 sky130_fd_sc_hd__dfrtp_1
+Xff2 CLK_SYS Q1 RST_B GND GND V_dd V_dd Q2 sky130_fd_sc_hd__dfrtp_1
+Xff3 CLK_SYS Q2 RST_B GND GND V_dd V_dd Q3 sky130_fd_sc_hd__dfrtp_1
+Xff4 CLK_SYS Q3 RST_B GND GND V_dd V_dd Q4 sky130_fd_sc_hd__dfrtp_1
+Xff5 CLK_SYS Q4 RST_B GND GND V_dd V_dd EOC sky130_fd_sc_hd__dfrtp_1
+Xnor_q0_q5 SAMPLE EOC GND GND V_dd V_dd NOT_Q0_OR_Q5 sky130_fd_sc_hd__nor2_1
+Xmux_clk_comp GND CLK_B NOT_Q0_OR_Q5 GND GND V_dd V_dd CLK_COMP sky130_fd_sc_hd__mux2_1
+Xor_sample_q1 SAMPLE Q1 GND GND V_dd V_dd SAMPLE_OR_Q1 sky130_fd_sc_hd__or2_1
+Xinv_active2 SAMPLE_OR_Q1 GND GND V_dd V_dd ACTIVE_2 sky130_fd_sc_hd__inv_1
+Xnor_active1 SAMPLE_OR_Q1 Q2 GND GND V_dd V_dd ACTIVE_1 sky130_fd_sc_hd__nor2_1
+Xor_active0 Q4 EOC GND GND V_dd V_dd ACTIVE_0 sky130_fd_sc_hd__or2_1
+Xff_b3 Q2 OUTN RST_B GND GND V_dd V_dd B3_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b3 B3_REG V_dd SAMPLE_OR_Q1 GND GND V_dd V_dd B3 sky130_fd_sc_hd__mux2_1
+Xff_b2 Q3 OUTN RST_B GND GND V_dd V_dd B2_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b2_cand B2_REG V_dd Q2 GND GND V_dd V_dd B2_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b2 GND B2_CAND ACTIVE_2 GND GND V_dd V_dd B2 sky130_fd_sc_hd__mux2_1
+Xff_b1 Q4 OUTN RST_B GND GND V_dd V_dd B1_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b1_cand B1_REG V_dd Q3 GND GND V_dd V_dd B1_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b1 GND B1_CAND ACTIVE_1 GND GND V_dd V_dd B1 sky130_fd_sc_hd__mux2_1
+Xff_b0 EOC OUTN RST_B GND GND V_dd V_dd B0_REG sky130_fd_sc_hd__dfrtp_1
+Xmux_b0_cand B0_REG V_dd Q4 GND GND V_dd V_dd B0_CAND sky130_fd_sc_hd__mux2_1
+Xmux_b0 GND B0_CAND ACTIVE_0 GND GND V_dd V_dd B0 sky130_fd_sc_hd__mux2_1
+**.ends
+.end

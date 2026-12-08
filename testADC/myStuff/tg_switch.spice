@@ -1,0 +1,14 @@
+** sch_path: /headless/ANN/testADC/myStuff/tg_switch.sch
+**.subckt tg_switch V_in CLK CLKB V_out V_dd GND
+*.ipin V_in
+*.ipin CLK
+*.ipin CLKB
+*.opin V_out
+*.iopin V_dd
+*.iopin GND
+XM1 V_in CLK V_out GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XM2 V_out CLKB V_in V_dd sky130_fd_pr__pfet_01v8 L=0.15 W='2.5 * 1 ' nf=1 ad=0.725 as=0.725 pd=5.58 ps=5.58 nrd=0.116 nrs=0.116 sa=0
++ sb=0 sd=0 mult=1
+**.ends
+.end

@@ -1,0 +1,4 @@
+set env(PDK_ROOT) /foss/pdks
+set env(PDK) sky130A
+set env(SPICE_USERINIT_DIR) $env(HOME)
+source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc

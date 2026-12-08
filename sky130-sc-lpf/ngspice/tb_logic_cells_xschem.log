@@ -1,0 +1,78 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** sch_path: /headless/ann/sky130-sc-lpf/xschem/tb_logic_cells.sch
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+ Reference value :  6.80000e-01
+ Reference value :  1.31000e+00
+No. of Data Rows : 181
+vm_inv              =  8.82099e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vss                                          0
+in_a                                         0
+in_b                                         0
+out_not                                    1.8
+out_nand                                   1.8
+xnand.net1                           0.0475777
+xand.net1                                  1.8
+xand.xnand.net1                      0.0475777
+out_and                            4.71253e-07
+vb#branch                                    0
+va#branch                                    0
+vss#branch                         4.89531e-10
+vdd#branch                        -4.89531e-10
+
+ Reference value :  1.52560e-09
+ Reference value :  1.16900e-08
+ Reference value :  1.97100e-08
+ Reference value :  2.69900e-08
+ Reference value :  3.85900e-08
+ Reference value :  4.95700e-08
+ Reference value :  5.75500e-08
+ Reference value :  6.78900e-08
+ Reference value :  7.75100e-08
+ Reference value :  8.49300e-08
+ Reference value :  9.55100e-08
+ Reference value :  1.05490e-07
+ Reference value :  1.14990e-07
+ Reference value :  1.25810e-07
+ Reference value :  1.36590e-07
+ Reference value :  1.43770e-07
+ Reference value :  1.58170e-07
+ Reference value :  1.69010e-07
+ Reference value :  1.75970e-07
+ Reference value :  1.88890e-07
+ Reference value :  1.99930e-07
+ Reference value :  2.07370e-07
+ Reference value :  2.16470e-07
+No. of Data Rows : 11038
+binary raw file "tb_logic_cells_xschem.raw"
+not_a1              =  4.71253e-07
+not_a0              =  1.80000e+00
+nand_11             =  9.95411e-07
+nand_01             =  1.80000e+00
+nand_10             =  1.79999e+00
+nand_00             =  1.80000e+00
+and_11              =  1.80000e+00
+and_01              =  4.71374e-07
+and_10              =  4.71543e-07
+and_00              =  4.71253e-07
+ngspice-47 done
