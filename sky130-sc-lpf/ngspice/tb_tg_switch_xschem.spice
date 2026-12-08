@@ -1,0 +1,56 @@
+** sch_path: /headless/ANN/sky130-sc-lpf/xschem/tb_tg_switch.sch
+**.subckt tb_tg_switch
+Vdd VDD 0 1.8
+Vss VSS 0 0.0
+Vphi PHI 0 1.8
+Vphb PHI_B 0 0.0
+Vin VIN 0 0.0
+XTG VIN VOUT PHI PHI_B VDD VSS tg_switch
+Vtst VOUT VIN 1m
+XMN_ONLY VOUT_N PHI VIN VSS sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0
++ sb=0 sd=0 mult=1
+Vtn VOUT_N VIN 1m
+XMP_ONLY VOUT_P PHI_B VIN VDD sky130_fd_pr__pfet_01v8 L=0.15 W=6.0 nf=2 ad=0.87 as=1.74 pd=6.58 ps=13.16 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+Vtp VOUT_P VIN 1m
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  tg_switch.sym # of pins=6
+** sym_path: /headless/ANN/sky130-sc-lpf/xschem/tg_switch.sym
+** sch_path: /headless/ANN/sky130-sc-lpf/xschem/tg_switch.sch
+.subckt tg_switch VIN VOUT PHI PHI_B VDD VSS
+*.iopin VIN
+*.iopin VOUT
+*.ipin PHI_B
+*.ipin PHI
+*.iopin VDD
+*.iopin VSS
+XMP VOUT PHI_B VIN VDD sky130_fd_pr__pfet_01v8 L=0.15 W=6.0 nf=2 ad=0.87 as=1.74 pd=6.58 ps=13.16 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+XMN VOUT PHI VIN VSS sky130_fd_pr__nfet_01v8 L=0.15 W=2.0 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+**** begin user architecture code
+
+.temp 27
+.control
+set ngbehavior=hsa
+set ng_nomodcheck
+dc Vin 0 1.8 0.005
+let ron_tg_kohm = (1m / abs(i(Vtst))) / 1e3
+let ron_n_kohm = (1m / max(abs(i(Vtn)), 1e-12)) / 1e3
+let ron_p_kohm = (1m / max(abs(i(Vtp)), 1e-12)) / 1e3
+write tb_tg_switch_xschem.raw
++ ron_tg_kohm ron_n_kohm ron_p_kohm
+meas dc ron_at_vcm_kohm find ron_tg_kohm at=0.9
+meas dc ron_max_sig_kohm max ron_tg_kohm from=0.5 to=1.3
+meas dc ron_max_rail_kohm max ron_tg_kohm from=0.0 to=1.8
+meas dc ron_min_rail_kohm min ron_tg_kohm from=0.0 to=1.8
+.endc
+
+**** end user architecture code
+.end

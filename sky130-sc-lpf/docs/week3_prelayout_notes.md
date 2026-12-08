@@ -3,8 +3,8 @@
 **Dự án:** Thiết kế Mạch lọc thông thấp tụ chuyển mạch trên tiến trình SkyWater 130nm (`sky130-sc-lpf`)  
 **Tài liệu:** Deliverable Tuần 3 — Hồ sơ Schematic Phân cấp Xschem, Kiểm chứng Ngspice Pre-Layout 4 Khối, Chẩn đoán Ký sinh & Đối chiếu Golden Model  
 **Mã nguồn, Schematic & Dữ liệu Kiểm định:**
-- Trình sinh Schematic & Netlist Xschem: [build_xschem_schematics.py](file:///headless/ANN/sky130-sc-lpf/python/build_xschem_schematics.py) $\rightarrow$ [xschem/](file:///headless/ANN/sky130-sc-lpf/xschem) & `ngspice/*_xschem.spice`
-- Trình phân tích Đối chiếu Golden vs. Pre-Layout: [ngspice_vs_golden.py](file:///headless/ANN/sky130-sc-lpf/python/ngspice_vs_golden.py) $\rightarrow$ [metrics_week3_prelayout.json](file:///headless/ANN/sky130-sc-lpf/python/metrics_week3_prelayout.json)
+- Trình sinh Schematic & Netlist Xschem: [build_xschem_schematics.py](file:///headless/ANN/sky130-sc-lpf/python/build_xschem_schematics.py) &amp; [build_xschem_testbenches.py](file:///headless/ANN/sky130-sc-lpf/python/build_xschem_testbenches.py) $\rightarrow$ [xschem/](file:///headless/ANN/sky130-sc-lpf/xschem) & `ngspice/*_xschem.spice`
+- Trình phân tích Đối chiếu Golden vs. Pre-Layout: [ngspice_vs_golden.py](file:///headless/ANN/sky130-sc-lpf/python/ngspice_vs_golden.py) $\rightarrow$ [metrics_week3_prelayout.json](file:///headless/ANN/sky130-sc-lpf/python/metrics_week3_prelayout.json) &amp; [metrics_xschem_testbenches.json](file:///headless/ANN/sky130-sc-lpf/python/metrics_xschem_testbenches.json)
 - Trình chụp màn hình Trạm làm việc EDA 3 cửa sổ: [capture_eda_screenshots.py](file:///headless/ANN/sky130-sc-lpf/python/capture_eda_screenshots.py)
 - Slide Báo cáo Tiến độ Tuần 3 (IEEE/ISSCC 16:9): [week3_slides.html](file:///headless/ANN/sky130-sc-lpf/slides/week3_slides.html)
 
@@ -136,4 +136,23 @@ Khi chạy kiểm chứng toàn mạch lần đầu (**Iteration 1**) với kíc
 - [x] **Khối 2 (`tg_switch`):** $R_{\text{on}}(0.9\text{ V}) = 3.71\text{ k}\Omega,\ R_{\text{on,max}} = 4.43\text{ k}\Omega < 5\text{ k}\Omega$ trên toàn dải $0 \to 1.8\text{ V}$.
 - [x] **Khối 3 & 4 (`sc_core` & `ota_5t`):** Toàn bộ `M1–M5` bão hòa sâu ($\ge +136.6\text{ mV}$), $A_{OL} = 41.62\text{ dB}$, $\text{GBW} = 43.61\text{ MHz}$, $\text{PM} = 81.05^\circ \ge 60^\circ$.
 - [x] **Toàn mạch Pre-Layout (`top_sc_lpf`):** $f_{c,\text{Pre}} = 193.972\text{ kHz}$, lệch **$+3.36\% < 5\%$** so với Golden Model ($187.675\text{ kHz}$); đạt $\text{SFDR} = 54.14\text{ dB}$, $\text{THD} = -53.67\text{ dB}$ ($0.207\%$).
-- [x] **Trực quan hóa chuẩn IEEE/ISSCC:** 5 bản vẽ Schematic 300 DPI + 4 ảnh chụp trạm làm việc trực tiếp (`Xschem + Xterm + Ngspice Plot`) + 3 bộ đồ thị đối chiếu 300 DPI + bộ 12 Slide [week3_slides.html](file:///headless/ANN/sky130-sc-lpf/slides/week3_slides.html) sẵn sàng chuyển sang **Tuần 4 (Magic VLSI Layout, DRC/LVS & Post-Layout PEX)**.
+- [x] **Trọn bộ 7 Xschem Testbenches chạy trực tiếp (`xschem/tb_*.sch` $\rightarrow$ `ngspice/tb_*_xschem.spice`):** Toàn bộ 7 testbench trên GUI Xschem (tích hợp `sky130_fd_pr/corner.sym` + `devices/code_shown.sym`) vượt qua ERC (`0 errors`) và mô phỏng Ngspice-47 độc lập đạt 100% Verification Gate.
+- [x] **Trực quan hóa chuẩn IEEE/ISSCC:** 5 bản vẽ Schematic 300 DPI + 4 ảnh chụp trạm làm việc trực tiếp (`Xschem + Xterm + Ngspice Plot`) + 3 bộ đồ thị đối chiếu 300 DPI + bộ slide [week3_slides.html](file:///headless/ANN/sky130-sc-lpf/slides/week3_slides.html) sẵn sàng chuyển sang **Tuần 4 (Magic VLSI Layout, DRC/LVS & Post-Layout PEX)**.
+
+---
+
+## 5. Bộ 7 Testbench Nguyên Lý Trên Xschem (Mở & Mô Phỏng Trực Tiếp Từ GUI)
+
+Mọi khối con và tế bào chuẩn đều có bản vẽ Testbench riêng lưu cố định trong [xschem/](file:///headless/ANN/sky130-sc-lpf/xschem), cho phép mở trực tiếp bằng `xschem --rcfile xschem/xschemrc xschem/tb_<ten>.sch` rồi nhấn **Netlist $\rightarrow$ Simulate** hoặc xuất hàng loạt qua `xschem -n -s`:
+
+| Testbench Xschem (`.sch`) | Đối tượng kiểm chứng | Netlist SPICE xuất tự động | Kết quả đo Ngspice-47 đã kiểm chứng |
+| :--- | :--- | :--- | :--- |
+| [tb_logic_cells.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_logic_cells.sch) | `inv_cell`, `nand2_cell`, `and2_cell` | [tb_logic_cells_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_logic_cells_xschem.spice) | $V_M(\text{NOT}) = 0.882\text{ V}$; bảng chân trị 4 trạng thái `0.00 / 1.80 V` đạt 100% (`CL = 10 fF`). |
+| [tb_non_overlap_clk.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_non_overlap_clk.sch) | Khối 1 (`non_overlap_clk`) | [tb_non_overlap_clk_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_non_overlap_clk_xschem.spice) | $t_{\text{nov},12} = 3.116\text{ ns},\ t_{\text{nov},21} = 3.092\text{ ns}$; tích giao thoa $\max = 0.00295\text{ V}^2$. |
+| [tb_tg_switch.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_tg_switch.sch) | Khối 2 (`tg_switch` vs NMOS/PMOS) | [tb_tg_switch_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_tg_switch_xschem.spice) | $R_{\text{on}}(0.9\text{ V}) = 3.713\text{ k}\Omega$, $R_{\text{on,max}} = 4.431\text{ k}\Omega < 5.0\text{ k}\Omega$. |
+| [tb_sc_core.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_sc_core.sch) | Khối 3 (`sc_core` + `XDUM2`) | [tb_sc_core_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_sc_core_xschem.spice) | Đáp ứng bậc thang $0.5 \to 1.3\text{ V}$: $V_X[0]=0.500\text{ V},\ V_X[8]=1.014\text{ V},\ V_X[50]=1.299\text{ V}$ ($\alpha_{\text{eff}}=0.1207$). |
+| [tb_ota_5t.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_ota_5t.sch) | Khối 4 (`ota_5t`: `.op`, `.ac`, `.tran`) | [tb_ota_5t_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_ota_5t_xschem.spice) | `M1–M5` bão hòa ($\ge +136.6\text{ mV}$); $A_{OL}=41.62\text{ dB},\ \text{GBW}=43.61\text{ MHz},\ \text{PM}=81.05^\circ,\ \text{SR}=22.9 / 21.7\text{ V}/\mu\text{s}$. |
+| [tb_top_sc_lpf.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_top_sc_lpf.sch) | Toàn mạch `top_sc_lpf` (FFT đơn âm) | [tb_top_sc_lpf_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_top_sc_lpf_xschem.spice) | $f_0=58.59\text{ kHz}$: $\text{SFDR}=54.14\text{ dB}$, $\text{THD}=-53.67\text{ dB}$, $\text{ENOB}=8.62\text{ bits}$. |
+| [tb_top_bode.sch](file:///headless/ANN/sky130-sc-lpf/xschem/tb_top_bode.sch) | Toàn mạch `top_sc_lpf` (Bode 11 hài) | [tb_top_bode_xschem.spice](file:///headless/ANN/sky130-sc-lpf/ngspice/tb_top_bode_xschem.spice) | Nguồn `Bvin` Schroeder 11 hài: $f_{c,\text{Pre}} = 193.972\text{ kHz}$ ($+3.36\%$ vs Golden). |
+
+![Tổng hợp trọn bộ 7 Testbench Xschem thực thi trực tiếp](file:///headless/ANN/sky130-sc-lpf/slides/figs/w3_sch_all_testbenches.png)

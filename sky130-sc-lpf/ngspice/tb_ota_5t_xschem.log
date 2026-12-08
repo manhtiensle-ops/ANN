@@ -1,0 +1,83 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** sch_path: /headless/ann/sky130-sc-lpf/xschem/tb_ota_5t.sch
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+v(vout_ac) = 8.981529e-01
+m1_m = 3.792376e-01
+m2_m = 5.929411e-01
+m3_m = 9.705477e-01
+m4_m = 7.576264e-01
+m5_m = 1.365513e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 801
+binary raw file "tb_ota_5t_ac_xschem.raw"
+aol_db              =  4.16200e+01
+gbw_hz              =  4.36050e+07
+ph_at_gbw           =  -9.89503e+01
+pm_deg = 8.104967e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vss                                          0
+vcm                                        0.9
+ib1                                   0.669956
+inp1                                       0.9
+xota_ac.net1                          0.685161
+vout_ac                               0.898153
+xota_ac.net2                          0.237506
+inn1                                  0.898153
+inp2                                       0.7
+ib2                                   0.669956
+xota_tr.net1                          0.701139
+vout_tr                               0.700009
+xota_tr.net2                          0.081516
+lfb#branch                                   0
+vstep#branch                                 0
+vac#branch                                   0
+vcm#branch                                   0
+vss#branch                         0.000111428
+vdd#branch                        -0.000111428
+
+ Reference value :  1.47640e-08
+ Reference value :  4.43750e-08
+ Reference value :  6.34750e-08
+ Reference value :  7.75250e-08
+ Reference value :  8.06250e-08
+ Reference value :  1.00125e-07
+ Reference value :  1.24625e-07
+ Reference value :  1.50725e-07
+ Reference value :  1.73525e-07
+ Reference value :  2.02025e-07
+ Reference value :  2.35775e-07
+ Reference value :  2.57975e-07
+ Reference value :  2.74575e-07
+ Reference value :  3.06725e-07
+ Reference value :  3.34325e-07
+No. of Data Rows : 7220
+binary raw file "tb_ota_5t_tran_xschem.raw"
+t_sr_r              =  1.39641e-08 targ=  5.51306e-08 trig=  4.11665e-08
+t_sr_f              =  1.47318e-08 targ=  2.17010e-07 trig=  2.02278e-07
+sr_rise_v_us = 2.291597e+01
+sr_fall_v_us = 2.172173e+01
+ngspice-47 done

@@ -1,0 +1,21 @@
+* .spiceinit configuration for Skywater Sky130A PDK
+* Compatibility mode for reading BSIM4 models with W/nf parameters
+set ngbehavior=hsa
+
+* Speed up library loading and checks
+set skywaterpdk
+set ng_nomodcheck
+
+* Multithreading performance
+set num_threads=8
+
+* Noise modeling for Sky130 behavioral resistors
+set enable_noisy_r
+
+* Matrix solver and output options
+option noinit
+* option klu
+
+* NOTE: Sky130A PDK compact models are built into Ngspice natively (BSIM4).
+* It does NOT use external OpenVAF/OSDI models.
+* Any external OSDI library loading is disabled/commented out.

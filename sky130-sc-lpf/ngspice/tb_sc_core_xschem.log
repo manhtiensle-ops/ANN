@@ -1,0 +1,62 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: ** sch_path: /headless/ann/sky130-sc-lpf/xschem/tb_sc_core.sch
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vss                                          0
+vin                                        0.5
+phi1                                         0
+phi1_b                                     1.8
+phi2                                         0
+phi2_b                                     1.8
+xsc.net1                              0.900011
+vx                                         0.5
+vphi2b#branch                                0
+vphi2#branch                                 0
+vphi1b#branch                                0
+vphi1#branch                                 0
+vin#branch                         8.30436e-13
+vss#branch                         3.81113e-12
+vdd#branch                        -7.06985e-12
+
+ Reference value :  0.00000e+00
+ Reference value :  2.58029e-07
+ Reference value :  5.60658e-07
+ Reference value :  8.35075e-07
+ Reference value :  1.10020e-06
+ Reference value :  1.40318e-06
+ Reference value :  1.65310e-06
+ Reference value :  1.95020e-06
+ Reference value :  2.16689e-06
+ Reference value :  2.45312e-06
+ Reference value :  2.75036e-06
+ Reference value :  3.07939e-06
+ Reference value :  3.30399e-06
+ Reference value :  3.55906e-06
+ Reference value :  3.90612e-06
+ Reference value :  4.15316e-06
+ Reference value :  4.45316e-06
+ Reference value :  4.81165e-06
+ Reference value :  5.05864e-06
+No. of Data Rows : 13965
+binary raw file "tb_sc_core_xschem.raw"
+vx_init             =  5.00092e-01
+vx_step8            =  1.01412e+00
+vx_step9            =  1.04864e+00
+vx_final            =  1.29857e+00
+ngspice-47 done

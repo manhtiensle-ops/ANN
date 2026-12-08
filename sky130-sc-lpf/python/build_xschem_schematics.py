@@ -1007,11 +1007,11 @@ def _render_sch_to_pil(sch_path: Path, pad: int = 36):
 
 
 def export_logic_and_testbench_composites(out_dir: Path) -> None:
-    """Create 300-DPI IEEE symbol showcase + leaf CMOS cell figure and 4-testbench figure."""
+    """Create 300-DPI IEEE symbol showcase + leaf CMOS cell figure."""
     import tempfile
     import matplotlib.pyplot as plt
 
-    # 1. Build temporary symbol-showcase schematic in /tmp so xschem/ stays clean
+    # Build temporary symbol-showcase schematic in /tmp so xschem/ stays clean
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
         sym_sch = SchBuilder()
@@ -1023,102 +1023,6 @@ def export_logic_and_testbench_composites(out_dir: Path) -> None:
         sym_sch.inst("ota_5t.sym", 495, 20, 0, 0, "name=XOTA")
         sym_file = td_p / "ieee_symbols_showcase.sch"
         sym_file.write_text(sym_sch.render())
-
-        # 2. Build 4 Xschem Testbench schematics in /tmp
-        # TB1: Clock testbench
-        tb1 = SchBuilder()
-        tb1.frame(-420, -185, 390, 175)
-        tb1.title("TB1: non_overlap_clk (.tran 10p 250n)", -395, -155, 0.30)
-        tb1.inst("devices/vsource.sym", -320, 20, 0, 0, "name=VCLK value=\"10 MHz (0..1.8V)\"")
-        tb1.inst("devices/gnd.sym", -320, 50, 0, 0, "name=g1 lab=0")
-        tb1.wire(-320, -10, -145, -10, "CLK")
-        tb1.inst("non_overlap_clk.sym", -10, -10, 0, 0, "name=XCLK")
-        tb1.inst("devices/lab_pin.sym", -10, -115, 0, 0, "name=lv1 lab=VDD")
-        tb1.inst("devices/lab_pin.sym", -10, 95, 0, 0, "name=lg1 lab=VSS")
-        for idx, (pname, py) in enumerate([("PHI1", -55), ("PHI1_B", -25), ("PHI2", 5), ("PHI2_B", 35)]):
-            tb1.wire(125, py, 240, py, pname)
-            tb1.inst("devices/lab_pin.sym", 240, py, 0, 1, f"name=lo{idx} lab={pname}")
-        tb1.inst("devices/capa.sym", 200, 90, 0, 0, "name=CL1_4 value=25f")
-        tb1.wire(200, 35, 200, 60)
-        tb1.inst("devices/gnd.sym", 200, 120, 0, 0, "name=g2 lab=0")
-        tb1_p = td_p / "tb1_clk.sch"
-        tb1_p.write_text(tb1.render())
-
-        # TB2: TG Ron testbench
-        tb2 = SchBuilder()
-        tb2.frame(-360, -170, 360, 160)
-        tb2.title("TB2: tg_switch (.dc Vin 0 1.8 5mV)", -335, -142, 0.30)
-        tb2.inst("devices/vsource.sym", -240, 30, 0, 0, "name=VIN value=\"DC 0..1.8V\"")
-        tb2.inst("devices/gnd.sym", -240, 60, 0, 0, "name=g3 lab=0")
-        tb2.wire(-240, 0, -88, 0, "VIN")
-        tb2.inst("tg_switch.sym", 0, 0, 0, 0, "name=XTG")
-        tb2.inst("devices/lab_pin.sym", -32, -68, 0, 0, "name=lpb lab=\"PHI_B=0V\"")
-        tb2.inst("devices/lab_pin.sym", 32, -68, 0, 1, "name=lv2 lab=VDD")
-        tb2.inst("devices/lab_pin.sym", -32, 68, 0, 0, "name=lp lab=\"PHI=1.8V\"")
-        tb2.inst("devices/lab_pin.sym", 32, 68, 0, 1, "name=lg2 lab=VSS")
-        tb2.wire(88, 0, 210, 0, "VOUT")
-        tb2.inst("devices/vsource.sym", 210, 30, 0, 0, "name=VTST value=\"1mV + VIN\"")
-        tb2.inst("devices/gnd.sym", 210, 60, 0, 0, "name=g4 lab=0")
-        tb2_p = td_p / "tb2_tg.sch"
-        tb2_p.write_text(tb2.render())
-
-        # TB3: 5T-OTA Open-Loop AC testbench
-        tb3 = SchBuilder()
-        tb3.frame(-390, -195, 370, 195)
-        tb3.title("TB3: ota_5t Open-Loop .ac (Lfb=1GH, Cfb=1GF)", -365, -168, 0.29)
-        tb3.inst("devices/vsource.sym", -295, -5, 0, 0, "name=VAC value=\"DC 0.9 AC 1\"")
-        tb3.inst("devices/gnd.sym", -295, 25, 0, 0, "name=g5 lab=0")
-        tb3.wire(-295, -35, -115, -35)
-        tb3.wire(-115, -35, -115, -40)
-        tb3.inst("devices/isource.sym", -235, 65, 0, 0, "name=IBIAS value=30u")
-        tb3.inst("devices/gnd.sym", -235, 95, 0, 0, "name=g6 lab=0")
-        tb3.wire(-235, 35, -115, 35)
-        tb3.inst("ota_5t.sym", 0, -10, 0, 0, "name=XOTA")
-        tb3.inst("devices/lab_pin.sym", 0, -110, 0, 0, "name=lv3 lab=VDD")
-        tb3.inst("devices/lab_pin.sym", 0, 90, 0, 0, "name=lg3 lab=VSS")
-        tb3.wire(115, -20, 240, -20, "VOUT")
-        tb3.inst("devices/capa.sym", 240, 20, 0, 0, "name=CL value=1p")
-        tb3.wire(240, -20, 240, -10)
-        tb3.inst("devices/gnd.sym", 240, 50, 0, 0, "name=g7 lab=0")
-        tb3.wire(175, -20, 175, 130)
-        tb3.wire(45, 130, 175, 130)
-        tb3.inst("devices/ind.sym", 15, 130, 1, 0, "name=Lfb value=1G")
-        tb3.wire(-145, 130, -15, 130)
-        tb3.wire(-145, 0, -145, 130)
-        tb3.wire(-145, 0, -115, 0)
-        tb3.inst("devices/capa.sym", -145, 160, 0, 0, "name=Cfb value=1G")
-        tb3.inst("devices/gnd.sym", -145, 190, 0, 0, "name=g8 lab=0")
-        tb3_p = td_p / "tb3_ota.sch"
-        tb3_p.write_text(tb3.render())
-
-        # TB4: Top-Level SC-LPF Coherent .tran & Multisine testbench
-        tb4 = SchBuilder()
-        tb4.frame(-435, -180, 360, 170)
-        tb4.title("TB4: top_sc_lpf Coherent .tran / Multisine Bode", -410, -152, 0.29)
-        tb4.inst("devices/vsource.sym", -345, -55, 0, 0, "name=VIN value=\"0.9 + 0.2sin(2pi f0 t)\"")
-        tb4.inst("devices/gnd.sym", -345, -25, 0, 0, "name=g9 lab=0")
-        tb4.wire(-345, -85, -165, -85)
-        tb4.wire(-165, -85, -165, -25)
-        tb4.wire(-165, -25, -115, -25)
-        tb4.inst("devices/vsource.sym", -345, 45, 0, 0, "name=VCLK value=\"10 MHz\"")
-        tb4.inst("devices/gnd.sym", -345, 75, 0, 0, "name=g10 lab=0")
-        tb4.wire(-345, 15, -165, 15)
-        tb4.wire(-165, 15, -165, 5)
-        tb4.wire(-165, 5, -115, 5)
-        tb4.inst("devices/isource.sym", -225, 110, 0, 0, "name=IB value=30u")
-        tb4.inst("devices/gnd.sym", -225, 140, 0, 0, "name=g11 lab=0")
-        tb4.wire(-225, 80, -145, 80)
-        tb4.wire(-145, 35, -145, 80)
-        tb4.wire(-145, 35, -115, 35)
-        tb4.inst("top_sc_lpf.sym", 0, 0, 0, 0, "name=XDUT")
-        tb4.inst("devices/lab_pin.sym", 0, -93, 0, 0, "name=lv4 lab=VDD")
-        tb4.inst("devices/lab_pin.sym", 0, 93, 0, 0, "name=lg4 lab=VSS")
-        tb4.wire(115, 0, 230, 0, "VOUT")
-        tb4.inst("devices/capa.sym", 230, 40, 0, 0, "name=CL_1pF value=1p")
-        tb4.wire(230, 0, 230, 10)
-        tb4.inst("devices/gnd.sym", 230, 70, 0, 0, "name=g12 lab=0")
-        tb4_p = td_p / "tb4_top.sch"
-        tb4_p.write_text(tb4.render())
 
         # Render Logic Showcase + 4 Leaf Cells -> w3_sch_logic_and_cells.png
         im_syms = _render_sch_to_pil(sym_file, pad=24)
@@ -1155,32 +1059,6 @@ def export_logic_and_testbench_composites(out_dir: Path) -> None:
         plt.close(fig)
         print("[OK] Rendered crisp 300-DPI composite: w3_sch_logic_and_cells.png")
 
-        # Render 4 Testbenches -> w3_sch_testbenches.png
-        im_tb1 = _render_sch_to_pil(tb1_p)
-        im_tb2 = _render_sch_to_pil(tb2_p)
-        im_tb3 = _render_sch_to_pil(tb3_p)
-        im_tb4 = _render_sch_to_pil(tb4_p)
-
-        fig2, axes2 = plt.subplots(2, 2, figsize=(13.6, 8.0), dpi=300, facecolor="#FFFFFF")
-        tbs = [
-            (im_tb1, "(a) TB1: non_overlap_clk (.tran 10p 250n, CL=25fF)"),
-            (im_tb2, "(b) TB2: tg_switch (.dc Vin 0..1.8V, dVds=1mV)"),
-            (im_tb3, "(c) TB3: ota_5t (.op / Open-Loop .ac via Lfb=1GH, Cfb=1GF)"),
-            (im_tb4, "(d) TB4: top_sc_lpf (Coherent .tran & 11-Tone Bode, CL=1pF)"),
-        ]
-        for ax, (im_t, title_t) in zip(axes2.flat, tbs):
-            ax.imshow(im_t)
-            ax.set_title(title_t, fontsize=10.5, fontweight="bold", color="#0369A1", pad=5)
-            for sp in ax.spines.values():
-                sp.set_edgecolor("#BAE6FD")
-                sp.set_linewidth(1.0)
-            ax.set_xticks([])
-            ax.set_yticks([])
-        fig2.tight_layout()
-        fig2.savefig(out_dir / "w3_sch_testbenches.png", dpi=300, bbox_inches="tight", facecolor="#FFFFFF")
-        plt.close(fig2)
-        print("[OK] Rendered crisp 300-DPI composite: w3_sch_testbenches.png")
-
 
 def export_schematic_pngs() -> None:
     out_dir = ROOT / "slides" / "figs"
@@ -1194,6 +1072,8 @@ def export_schematic_pngs() -> None:
 
 
 def main() -> int:
+    from build_xschem_testbenches import run_all_testbenches
+
     XDIR.mkdir(parents=True, exist_ok=True)
     build_inv_cell()
     build_nand2_cell()
@@ -1205,6 +1085,7 @@ def main() -> int:
     build_top_sc_lpf()
     netlist_all()
     export_schematic_pngs()
+    run_all_testbenches()
     return 0
 
 
